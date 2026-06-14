@@ -1,0 +1,15 @@
+services:
+  agribuddy-server:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=${DB_HOST:-localhost}
+      - DB_PORT=${DB_PORT:-3306}
+      - DB_USER=${DB_USER:-agribuddy}
+      - DB_PASSWORD=${DB_PASSWORD:-changeme}
+      - DB_NAME=${DB_NAME:-agribuddy}
+      - API_KEY=${API_KEY:-}
+      - PORT=3000
+      - NODE_ENV=production
+    restart: unless-stopped
