@@ -6,6 +6,7 @@ import { assetRoutes } from "./routes/assets.js";
 import { logRoutes } from "./routes/logs.js";
 import { areaRoutes } from "./routes/areas.js";
 import { plantTypeRoutes } from "./routes/plantTypes.js";
+import { plantRoutes } from "./routes/plants.js";
 
 const app = Fastify({
   logger: {
@@ -38,6 +39,7 @@ await app.register(assetRoutes);
 await app.register(logRoutes);
 await app.register(areaRoutes);
 await app.register(plantTypeRoutes);
+await app.register(plantRoutes);
 
 // Error handler for Zod validation
 app.setErrorHandler((error: Error, request, reply) => {
