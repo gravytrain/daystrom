@@ -1,14 +1,14 @@
 services:
-  agribuddy-server:
+  daystrom:
     build: .
     ports:
       - "3000:3000"
     environment:
       - DB_HOST=${DB_HOST:-localhost}
       - DB_PORT=${DB_PORT:-3306}
-      - DB_USER=${DB_USER:-agribuddy}
+      - DB_USER=${DB_USER:-daystrom}
       - DB_PASSWORD=${DB_PASSWORD:-changeme}
-      - DB_NAME=${DB_NAME:-agribuddy}
+      - DB_NAME=${DB_NAME:-daystrom}
       - API_KEY=${API_KEY:-}
       - PORT=3000
       - NODE_ENV=production
