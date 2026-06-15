@@ -56,7 +56,7 @@ const port = Number(process.env.PORT) || 3000;
 
 try {
   await app.listen({ host, port });
-  app.log.info(`Agribuddy Server running at http://${host}:${port}`);
+  app.log.info(`Daystrom running at http://${host}:${port}`);
 } catch (err) {
   app.log.fatal(err);
   process.exit(1);

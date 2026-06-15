@@ -1,7 +1,7 @@
 {
-  "name": "agribuddy-server",
+  "name": "daystrom",
   "version": "0.1.0",
-  "description": "Lightweight farm data management API — FarmOS-inspired data model, modern stack",
+  "description": "Transferable asset record platform — complete history for anything you manage",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
