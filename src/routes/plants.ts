@@ -32,6 +32,14 @@ const CreateEventSchema = z.object({
   auto: z.boolean().optional().default(false),
 });
 
+function parseAttrs(raw: unknown): Record<string, unknown> {
+  if (!raw) return {};
+  if (typeof raw === "string") {
+    try { return JSON.parse(raw); } catch { return {}; }
+  }
+  return raw as Record<string, unknown>;
+}
+
 export async function plantRoutes(app: FastifyInstance): Promise<void> {
   // ── List all plants (with their events embedded) ──────────────────────
   app.get("/api/plants", async (request, reply) => {
@@ -100,7 +108,7 @@ export async function plantRoutes(app: FastifyInstance): Promise<void> {
 
     // Build response in the shape Agribuddy expects
     const data = plants.map((p) => {
-      const attrs = (p.attributes as Record<string, unknown>) || {};
+      const attrs = parseAttrs(p.attributes);
       return {
         id: p.id,
         name: p.name,
@@ -146,7 +154,7 @@ export async function plantRoutes(app: FastifyInstance): Promise<void> {
         .where(eq(schema.logAssets.assetId, plant.id))
         .orderBy(desc(schema.logs.occurredAt));
 
-      const attrs = (plant.attributes as Record<string, unknown>) || {};
+      const attrs = parseAttrs(plant.attributes);
       const events = logResults.map((r) => ({
         id: r.log.id,
         type: r.log.type,
@@ -218,7 +226,7 @@ export async function plantRoutes(app: FastifyInstance): Promise<void> {
       .from(schema.assets)
       .where(eq(schema.assets.id, id));
 
-    const attrs = (created.attributes as Record<string, unknown>) || {};
+    const attrs = parseAttrs(created.attributes);
     return reply.code(201).send({
       data: {
         id: created.id,
@@ -268,8 +276,7 @@ export async function plantRoutes(app: FastifyInstance): Promise<void> {
         return reply.code(404).send({ error: "Plant not found" });
       }
 
-      const currentAttrs =
-        (existing.attributes as Record<string, unknown>) || {};
+      const currentAttrs = parseAttrs(existing.attributes);
       const newAttrs = { ...currentAttrs };
 
       if (body.startType !== undefined) newAttrs.startType = body.startType;
