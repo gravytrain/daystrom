@@ -11,7 +11,7 @@ const CreatePlantSchema = z.object({
   startDate: z.string(), // ISO date
   location: z.string().optional().default(""),
   plotId: z.string().optional(),
-  speciesData: z.record(z.unknown()).optional(),
+  speciesData: z.record(z.string(), z.unknown()).optional(),
 });
 
 const UpdatePlantSchema = z.object({
@@ -21,8 +21,8 @@ const UpdatePlantSchema = z.object({
   location: z.string().optional(),
   plotId: z.string().optional(),
   status: z.enum(["active", "inactive", "archived"]).optional(),
-  speciesData: z.record(z.unknown()).optional(),
-  overrides: z.record(z.unknown()).optional(),
+  speciesData: z.record(z.string(), z.unknown()).optional(),
+  overrides: z.record(z.string(), z.unknown()).optional(),
 });
 
 const CreateEventSchema = z.object({

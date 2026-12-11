@@ -21,7 +21,7 @@ export const CreateAssetSchema = z.object({
   status: AssetStatus.optional().default("active"),
   notes: z.string().optional(),
   areaId: z.string().max(21).optional(),
-  attributes: z.record(z.unknown()).optional(),
+  attributes: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const UpdateAssetSchema = CreateAssetSchema.partial().omit({ type: true });
@@ -44,8 +44,8 @@ export const CreateAreaSchema = z.object({
   type: AreaType,
   description: z.string().optional(),
   parentId: z.string().max(21).optional(),
-  geometry: z.record(z.unknown()).optional(),
-  attributes: z.record(z.unknown()).optional(),
+  geometry: z.record(z.string(), z.unknown()).optional(),
+  attributes: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const UpdateAreaSchema = CreateAreaSchema.partial();
@@ -83,7 +83,7 @@ export const CreateLogSchema = z.object({
   areaId: z.string().max(21).optional(),
   assetIds: z.array(z.string().max(21)).optional(),
   quantities: z.array(QuantitySchema).optional(),
-  attributes: z.record(z.unknown()).optional(),
+  attributes: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const UpdateLogSchema = CreateLogSchema.partial().omit({ type: true });
@@ -112,7 +112,7 @@ export const CreatePlantTypeSchema = z.object({
   sowingMethod: z.string().max(100).optional(),
   source: z.string().max(100).optional(),
   confidence: z.number().min(0).max(1).optional(),
-  referenceData: z.record(z.unknown()).optional(),
+  referenceData: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const UpdatePlantTypeSchema = CreatePlantTypeSchema.partial();
