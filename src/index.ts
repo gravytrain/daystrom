@@ -8,6 +8,10 @@ import { areaRoutes } from "./routes/areas.js";
 import { plantTypeRoutes } from "./routes/plantTypes.js";
 import { plantRoutes } from "./routes/plants.js";
 
+if (process.env.NODE_ENV === "production" && !process.env.API_KEY?.trim()) {
+  throw new Error("API_KEY must be set when NODE_ENV=production");
+}
+
 const app = Fastify({
   logger: {
     level: process.env.LOG_LEVEL || "info",

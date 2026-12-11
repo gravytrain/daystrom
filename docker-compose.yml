@@ -4,12 +4,12 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DB_HOST=${DB_HOST:-localhost}
+      - DB_HOST=${DB_HOST:?Set DB_HOST in your .env file}
       - DB_PORT=${DB_PORT:-3306}
       - DB_USER=${DB_USER:-daystrom}
-      - DB_PASSWORD=${DB_PASSWORD:-changeme}
+      - DB_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in your .env file}
       - DB_NAME=${DB_NAME:-daystrom}
-      - API_KEY=${API_KEY:-}
+      - API_KEY=${API_KEY:?Set API_KEY in your .env file}
       - PORT=3000
       - NODE_ENV=production
     restart: unless-stopped

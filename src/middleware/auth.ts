@@ -6,7 +6,7 @@ export async function authenticateRequest(
 ): Promise<void> {
   const apiKey = process.env.API_KEY;
 
-  // If no API key is configured, auth is disabled (development mode)
+  // Auth is disabled when no API key is configured (development only).
   if (!apiKey) return;
 
   const provided =
